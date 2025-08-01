@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Almarai:wght@400;700&family=Fira+Code:wght@400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', 'Almarai', 'Cairo', sans-serif;
+  }
+  
+  body {
+    @apply bg-primary-50 text-text-primary;
+    font-family: 'Inter', 'Almarai', 'Cairo', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * {
+    @apply border-gray-700;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gold-500 hover:bg-gold-600 text-primary-50 font-semibold py-2 px-4 rounded-md transition-all duration-200 shadow-gold-sm hover:shadow-gold-md focus:outline-none focus:ring-2 focus:ring-gold-500 focus:ring-offset-2 focus:ring-offset-primary-50;
+  }
+
+  .btn-secondary {
+    @apply bg-primary-100 hover:bg-primary-200 text-text-primary font-semibold py-2 px-4 rounded-md transition-all duration-200 shadow-gold-sm hover:shadow-gold-md focus:outline-none focus:ring-2 focus:ring-primary-200 focus:ring-offset-2 focus:ring-offset-primary-50;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent hover:bg-primary-100 text-text-secondary font-semibold py-2 px-4 rounded-md transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-gold-500 focus:ring-offset-2 focus:ring-offset-primary-50;
+  }
+
+  .card {
+    @apply bg-primary-100 rounded-lg shadow-gold-sm border border-primary-200;
+  }
+
+  .card-glass {
+    @apply bg-primary-100/30 backdrop-blur-md border border-gold-500/20 rounded-lg shadow-gold-lg;
+  }
+
+  .card-elevated {
+    @apply bg-primary-100 rounded-lg shadow-gold-md hover:shadow-gold-lg transition-shadow duration-200;
+  }
+
+  .input-field {
+    @apply bg-primary-100 border border-primary-200 text-text-primary rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gold-500 focus:border-gold-500 transition-all duration-200;
+  }
+
+  .sidebar-item {
+    @apply flex items-center gap-3 px-3 py-2 rounded-md text-text-secondary hover:text-text-primary hover:bg-primary-200 transition-all duration-200 cursor-pointer;
+  }
+
+  .sidebar-item.active {
+    @apply text-gold-500 bg-primary-100/50 border-l-2 border-gold-500;
+  }
+
+  .glow-effect {
+    @apply shadow-[0_0_20px_rgba(255,215,0,0.3)];
+  }
+
+  .holographic-bg {
+    @apply bg-gradient-to-br from-primary-100 via-primary-50 to-primary-100/50 backdrop-blur-xl border border-gold-500/20;
+  }
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+  }
+
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes glow {
+    from {
+      box-shadow: 0 0 5px rgba(255, 215, 0, 0.2);
+    }
+    to {
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+    }
+  }
+}
